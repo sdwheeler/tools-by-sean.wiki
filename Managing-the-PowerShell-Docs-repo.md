@@ -26,7 +26,8 @@
   - Review labels - Prefix = Review. Used to indicate that we are waiting on a response from
     someone about a question posed in the issue.
   - Project labels - Prefix = Project. These are short-lived labels used to associate issues with a
-    specific project effort. The project label should be deleted when the project is complete.
+    specific project effort. The project label should be deleted when the project is complete. 
+    - No project labels have been created or used yet. This is a proposal. We may want to use GitHub projects instead. Discuss...
   - Priority labels - Prefix = Pri. Used to indicated the priority of the issue. The priority is
     subjective value assigned by the triage team based on a best guess at the priority and severity
     of the issue. This is an attempt to provide a filter for choosing what issues to work first.
@@ -48,13 +49,15 @@ that are created by the documentation feedback control. These issues will lack a
 If the issue contains insufficient information, assign it to the contributor and assign the
 Review-Issue-Author label.
 
+- Should we assign it back to the contributor or just @mention them and ask for more detail?
+
 In general, we will use the guidance for managing issues that is described in the APEX Contributor
 Guide Triaging GitHub issues article. The following items describe how our process differs from
 this document.
 
 - Misplaced product feedback
   - Reply to the issue per the guidance.
-  - Use the issue mover tool to move the issue to the appropriate product repo.
+  - Use the [issue mover tool](https://github-issue-mover.appspot.com/) to move the issue to the appropriate product repo.
 - Support requests through feedback
   - If the support question is simple, answer it politely and close the issue.
   - If the question is more complicated, or the submitter replies with more questions, redirect
@@ -64,7 +67,7 @@ this document.
     ```
     This is not the right forum for these kind of questions. Try posting your
     question in a community support forum. For a list of community forums see:
-    https://docs.microsoft.com/en-us/powershell/#pivot=main&panel=community
+    https://docs.microsoft.com/powershell/#pivot=main&panel=community
     ```
 
 - Code of conduct violations
@@ -122,7 +125,7 @@ Checklist
 - [ ] All validation and build step pass
 - [ ] Squash and merge
 
-#### Merging `staging` into a `release-` branch
+#### Merging `staging` into a `release-` branch using rebase
 
 Checklist
 - [ ] PR Review not required as all commits in `staging` have already been reviewed
@@ -188,14 +191,10 @@ a name starting with "release-". Occasionally, they run into merge conflict. The
    git rebase upstream/staging
    ```
 
-1. Edit the files to resolve any conflicts. VS Code makes it easy to find and resolve the conflicts.
-1. Commit your changes
+1. Edit the files to resolve any conflicts. VS Code makes it easy to find and resolve the conflicts. 
+1. Commit your changes. Use the commit function in VS Code to continue the rebase. Then click the refresh button in VS Code. As rebase continues replaying the commits you may encounter more conflict that need to be resolved. Repeat these steps until there are no more commits to add.
 
-   ```
-   git commit -a -m 'fixing merge conflicts'
-   ```
-
-1. Push your changes of the release branch back to th upstream repo
+1. Push your changes of the release branch back to the upstream repo
 
    ```
    git push upstream release-branch
